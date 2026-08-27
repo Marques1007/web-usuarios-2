@@ -1,0 +1,50 @@
+botão direito git bash here
+npm i (reeinstalar tudo)
+code . (abrir o vscode)
+ng s -o (rodar no navegador)
+
+*** criar um compoente em outras ocasiões
+ng g c autenticar-usuario --skip-tests
+*****************************************
+
+vscode ctrl+shit+p (abre um menu 
+selecionar trust - manage workspace trust
+quando aparecer a tela confiar em tudo (clicar) para 
+importar os modulos etc caso não esteja importando no
+vscode
+
+usar o signal para armazenar e exibir as mensagens do
+componente
+
+===============
+24/08/2026
+prompt para chatgpt
+
+Estou desenvolvendo um projeto Angular 22 usando bootstrap.
+Preciso que escreva uma página HTML para o painel de controle do meu sistema.
+Este painel de controle é a página em que o usuário sera redirecionado depois que é autenticado
+Faça:
+	- Menu na parte superior com o nome do projeto "WebUsuarios" e canto direito nome, perfil do usuario e um botão de sair (logout)
+	- Menu lateral com opções de acesso para:
+		- Painel principal
+		- Gerenciar usuarios
+		- Altera conta
+	- Área central com mensagem de boas vindas e abaixo os dados do usuário autenticado:
+		- Nome do usuário
+		- Email
+		- Perfil
+Não implemente nada em typescript apenas gere o HTML
+Faça um layout clean com cores em azul, cinza e fundo branco
+
+=================================================
+26/08/2026
+para criar a pasta guard
+git bash here do angular 
+ng generate guard guards\auth --skip-tests
+ira criar uma pasta guards em app, prestar atenção na barra "\"
+
+
+instalar no git bash here
+para criptograr a local storage
+npm i --save crypto-js @types/crypto-js
+

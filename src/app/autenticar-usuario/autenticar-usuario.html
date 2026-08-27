@@ -1,0 +1,80 @@
+
+<div class="container min-vh-100 d-flex justify-content-center align-items-center">
+  <div class="row w-100 justify-content-center">
+    <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+
+      <div class="card shadow">
+        <div class="card-body p-4">
+
+          <h2 class="text-center mb-4">Autenticação de Usuários</h2>
+
+                    @if(mensagemErro()) {
+                        <div class="alert alert-danger">
+                            <strong>Erro!</strong> {{ mensagemErro() }}
+                        </div>
+                    }
+                    @else if(errosValidacao().length > 0) {
+                        <div class="alert alert-warning">
+                            <ul>
+                                @for(erro of errosValidacao(); track erro) {
+                                    <li>{{ erro }}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+
+          <form [formGroup]="formulario" (ngSubmit)="autenticarUsuario()">
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                formControlName="email"
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                placeholder="Digite seu email"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="mb-4">
+              <label for="senha" class="form-label">Senha</label>
+              <input
+                formControlName="senha"    
+                type="password"
+                class="form-control"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+              >
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">
+                Entrar
+              </button>
+            </div>
+
+          </form>
+
+          <hr class="my-4">
+
+          <div class="text-center">
+            <span>Ainda não possui uma conta?</span>
+            <a href="/criar-usuario" class="text-decoration-none">
+              Criar conta
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+

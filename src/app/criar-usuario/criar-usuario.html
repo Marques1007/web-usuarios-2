@@ -1,0 +1,81 @@
+<div class="container min-vh-100 d-flex justify-content-center align-items-center">
+    <div class="row w-100 justify-content-center">
+        <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+
+            <div class="card shadow">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4">Criação de conta de Usuário</h2>
+
+                    @if(mensagemSucesso()) {
+                        <div class="alert alert-success">
+                            <strong>Sucesso!</strong> {{ mensagemSucesso() }}
+                        </div>
+                    }
+                    @else if(mensagemErro()) {
+                        <div class="alert alert-danger">
+                            <strong>Erro!</strong> {{ mensagemErro() }}
+                        </div>
+                    }
+                    @else if(errosValidacao().length > 0) {
+                        <div class="alert alert-warning">
+                            <ul>
+                                @for(erro of errosValidacao(); track erro) {
+                                    <li>{{ erro }}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <form [formGroup]="formulario" (ngSubmit)="criarUsuario()">
+
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="nome" name="nome"
+                                formControlName="nome" placeholder="Digite seu nome" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email"
+                                formControlName="email" placeholder="Digite seu email" 
+                                autocomplete="email" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input type="password" class="form-control" id="senha" name="senha"
+                                formControlName="senha" placeholder="Digite sua senha" 
+                                autocomplete="current-password" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="senhaConfirmacao" class="form-label">Confirme a sua senha</label>
+                            <input type="password" class="form-control" id="senhaConfirmacao" name="senhaConfirmacao"
+                                formControlName="senhaConfirmacao" placeholder="Confirme sua senha" 
+                                autocomplete="current-password" required />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                Realizar cadastro
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <span>Já possui uma conta?</span>
+                        <a href="/autenticar-usuario" class="text-decoration-none">
+                            Acesse aqui
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
